@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RouteReady - Discover Pakistan with AI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --purple: #6c3ce1;
+        --purple-light: #8b5cf6;
+        --purple-dark: #4c1d95;
+        --purple-soft: #ede9fe;
+        --white: #ffffff;
+        --dark: #0f0f1a;
+        --gray: #6b7280;
+        --light-gray: #f9fafb;
+        --border: #e5e7eb;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: #1a1a2e;
+        background: #fff;
+        overflow-x: hidden;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 48px;
+        height: 64px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 20px;
+        color: var(--purple);
+        text-decoration: none;
+      }
+      .logo-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--purple);
+        border-radius: 50%;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--gray);
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--purple);
+      }
+      .nav-cta {
+        background: var(--purple);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        text-decoration: none;
+      }
+      .nav-cta:hover {
+        background: var(--purple-dark);
+        transform: translateY(-1px);
+      }
+
+      .hero {
+        margin-top: 64px;
+        position: relative;
+        height: 520px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url("https://images.unsplash.com/photo-1548013146-72479768bada?w=1400&q=80")
+          center/cover no-repeat;
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(76, 29, 149, 0.82) 0%,
+          rgba(109, 60, 225, 0.7) 100%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 700px;
+        padding: 0 24px;
+      }
+      .hero-content h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 52px;
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.15;
+        margin-bottom: 16px;
+        animation: fadeUp 0.7s ease both;
+      }
+      .hero-content p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 15px;
+        margin-bottom: 32px;
+        font-weight: 300;
+        letter-spacing: 0.3px;
+        animation: fadeUp 0.7s 0.15s ease both;
+      }
+      .hero-btn {
+        background: var(--purple-light);
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        padding: 14px 32px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        box-shadow: 0 4px 24px rgba(109, 60, 225, 0.45);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        animation: fadeUp 0.7s 0.3s ease both;
+      }
+      .hero-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px rgba(109, 60, 225, 0.55);
+      }
+      .hero-btn::after {
+        content: "->";
+      }
+
+      .stats-section {
+        background: var(--dark);
+        padding: 56px 48px;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .stat-item {
+        text-align: center;
+        padding: 32px 24px;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .stat-item:last-child {
+        border-right: none;
+      }
+      .stat-number {
+        font-family: "Playfair Display", serif;
+        font-size: 44px;
+        font-weight: 900;
+        color: #fff;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+      .stat-number span {
+        color: var(--purple-light);
+      }
+      .stat-label {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+
+      section {
+        padding: 80px 48px;
+      }
+      .section-title {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+      .section-title h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 36px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 10px;
+      }
+      .section-title p {
+        color: var(--gray);
+        font-size: 15px;
+      }
+
+      .why-section {
+        background: #fff;
+      }
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .feature-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px 28px;
+        transition:
+          box-shadow 0.25s,
+          transform 0.25s;
+      }
+      .feature-card:hover {
+        box-shadow: 0 8px 32px rgba(108, 60, 225, 0.12);
+        transform: translateY(-4px);
+      }
+      .feature-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--purple-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        color: var(--purple);
+      }
+      .feature-card h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #1a1a2e;
+      }
+      .feature-card p {
+        font-size: 13.5px;
+        color: var(--gray);
+        line-height: 1.7;
+      }
+
+      .locations-section {
+        background: var(--light-gray);
+      }
+      .locations-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1100px;
+        margin: 0 auto 32px;
+      }
+      .location-card {
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+        cursor: pointer;
+      }
+      .location-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 32px rgba(108, 60, 225, 0.15);
+      }
+      .location-img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        display: block;
+      }
+      .location-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--purple);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 20px;
+        letter-spacing: 0.5px;
+      }
+      .location-img-wrap {
+        position: relative;
+      }
+      .location-info {
+        padding: 14px 16px;
+      }
+      .location-info h4 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .location-info p {
+        font-size: 12px;
+        color: var(--gray);
+        margin-bottom: 10px;
+      }
+      .location-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .location-rating {
+        font-size: 12px;
+        color: #f59e0b;
+        font-weight: 600;
+      }
+      .location-price {
+        font-size: 12px;
+        color: var(--purple);
+        font-weight: 700;
+      }
+      .view-all-wrap {
+        text-align: center;
+      }
+      .view-all-btn {
+        display: inline-block;
+        border: 1.5px solid var(--purple);
+        color: var(--purple);
+        background: transparent;
+        padding: 10px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        font-family: "DM Sans", sans-serif;
+      }
+      .view-all-btn:hover {
+        background: var(--purple);
+        color: #fff;
+      }
+
+      .testimonials-section {
+        background: #fff;
+      }
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .testimonial-card {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 24px;
+        transition: box-shadow 0.25s;
+      }
+      .testimonial-card:hover {
+        box-shadow: 0 6px 24px rgba(108, 60, 225, 0.1);
+      }
+      .t-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .t-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 16px;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .t-name {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .t-role {
+        font-size: 12px;
+        color: var(--gray);
+      }
+      .t-stars {
+        color: #f59e0b;
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      .t-text {
+        font-size: 13.5px;
+        color: var(--gray);
+        line-height: 1.7;
+      }
+
+      .cta-section {
+        background: linear-gradient(
+          135deg,
+          var(--purple) 0%,
+          var(--purple-light) 100%
+        );
+        text-align: center;
+        padding: 72px 48px;
+        border-radius: 0;
+      }
+      .cta-section h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 40px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 16px;
+      }
+      .cta-section p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 15px;
+        margin-bottom: 36px;
+      }
+      .cta-btn {
+        background: #fff;
+        color: var(--purple);
+        border: none;
+        border-radius: 50px;
+        padding: 14px 36px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .cta-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      footer {
+        background: var(--dark);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 60px 48px 28px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 48px;
+      }
+      .footer-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .footer-logo .logo-dot {
+        background: var(--purple-light);
+      }
+      .footer-desc {
+        font-size: 13.5px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+      .footer-socials {
+        display: flex;
+        gap: 10px;
+      }
+      .social-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.2s;
+        text-decoration: none;
+      }
+      .social-btn:hover {
+        background: var(--purple);
+      }
+      .footer-col h4 {
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+      .footer-col ul li a {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 13.5px;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-col ul li a:hover {
+        color: #fff;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      .hamburger {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--purple);
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          padding: 0 20px;
+        }
+        .hamburger {
+          display: block;
+        }
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          position: absolute;
+          top: 64px;
+          left: 0;
+          right: 0;
+          background: #fff;
+          padding: 20px;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .nav-links.active {
+          display: flex;
+        }
+        .nav-actions {
+          display: none;
+        }
+        section {
+          padding: 60px 20px;
+        }
+        .features-grid,
+        .stats-grid,
+        .locations-grid,
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+        .stat-item {
+          border-right: none;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .stat-item:last-child {
+          border-bottom: none;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero-content h1 {
+          font-size: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="logo">
+        <span class="logo-dot"></span>RouteReady
+      </a>
+      <div
+        class="hamburger"
+        onclick="document.querySelector('.nav-links').classList.toggle('active')"
+      >
+        &#9776;
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="planner.html">AI Planner</a></li>
+        <li><a href="hidden-gems.html">Hidden Gems</a></li>
+        <li><a href="hotels.html">Hotels</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a
+          href="signin.html"
+          style="
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 14px;
+            font-weight: 500;
+            margin-right: 16px;
+          "
+          >Sign In</a
+        >
+        <a href="signup.html" class="nav-cta">Get Started</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Discover Pakistan with AI</h1>
+        <p>
+          Smart itineraries for Islamabad, Lahore, Karachi, Hunza and beyond -
+          powered by AI
+        </p>
+        <a href="destinations.html" class="hero-btn">Explore Destinations</a>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">50<span>+</span></div>
+          <div class="stat-label">Destinations across Pakistan</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Major Cities covered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">10<span>,000+</span></div>
+          <div class="stat-label">Happy Travelers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">4.9<span>&#9733;</span></div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-section">
+      <div class="section-title">
+        <h2>Why Choose RouteReady?</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">TOP</div>
+          <h3>Top Rated Destinations</h3>
+          <p>
+            Discover the best cities and attractions handpicked by our AI based
+            on traveler ratings and real-time data.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">AI</div>
+          <h3>Smart AI Itineraries</h3>
+          <p>
+            Our intelligent planner creates personalized day-by-day itineraries
+            tailored to your interests and schedule.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">GO</div>
+          <h3>Instant City Insights</h3>
+          <p>
+            Get real-time insights about local culture, weather, crowd levels,
+            and hidden gems before you arrive.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="locations-section">
+      <div class="section-title">
+        <h2>Featured Locations</h2>
+        <p>Discover remarkable places handpicked for every kind of traveler</p>
+      </div>
+      <div class="locations-grid">
+        <div
+          class="location-card"
+          onclick="window.location.href='destinations.html'"
+        >
+          <div class="location-img-wrap">
+            <img
+              class="location-img"
+              src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&q=80"
+              alt="Faisal Mosque"
+            />
+            <span class="location-badge">Religious</span>
+          </div>
+          <div class="location-info">
+            <h4>Faisal Mosque</h4>
+            <p>Religious | Islamabad</p>
+            <div class="location-meta">
+              <span class="location-rating">Islamabad</span>
+              <span class="location-price">Religious</span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="location-card"
+          onclick="window.location.href='destinations.html'"
+        >
+          <div class="location-img-wrap">
+            <img
+              class="location-img"
+              src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80"
+              alt="Pakistan Monument"
+            />
+            <span class="location-badge">Landmark</span>
+          </div>
+          <div class="location-info">
+            <h4>Pakistan Monument</h4>
+            <p>Landmark | Islamabad</p>
+            <div class="location-meta">
+              <span class="location-rating">Islamabad</span>
+              <span class="location-price">Landmark</span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="location-card"
+          onclick="window.location.href='destinations.html'"
+        >
+          <div class="location-img-wrap">
+            <img
+              class="location-img"
+              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80"
+              alt="Daman-e-Koh"
+            />
+            <span class="location-badge">Nature</span>
+          </div>
+          <div class="location-info">
+            <h4>Daman-e-Koh</h4>
+            <p>Nature | Islamabad</p>
+            <div class="location-meta">
+              <span class="location-rating">Islamabad</span>
+              <span class="location-price">Nature</span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="location-card"
+          onclick="window.location.href='destinations.html'"
+        >
+          <div class="location-img-wrap">
+            <img
+              class="location-img"
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80"
+              alt="Margalla Hills Trail 3"
+            />
+            <span class="location-badge">Adventure</span>
+          </div>
+          <div class="location-info">
+            <h4>Margalla Hills Trail 3</h4>
+            <p>Adventure | Islamabad</p>
+            <div class="location-meta">
+              <span class="location-rating">Islamabad</span>
+              <span class="location-price">Adventure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="view-all-wrap">
+        <a href="destinations.html" class="view-all-btn"
+          >View All Locations -></a
+        >
+      </div>
+    </section>
+
+    <section class="testimonials-section">
+      <div class="section-title">
+        <h2>What Our Customers Say</h2>
+        <p>Real experiences from real travelers across Pakistan</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="t-header">
+            <div class="t-avatar" style="background: #6c3ce1">AR</div>
+            <div>
+              <div class="t-name">Ahmed Raza</div>
+              <div class="t-role">Lahore</div>
+            </div>
+          </div>
+          <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="t-text">
+            "Found hidden gems in Hunza I never knew existed"
+          </p>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-header">
+            <div class="t-avatar" style="background: #059669">AM</div>
+            <div>
+              <div class="t-name">Ayesha Malik</div>
+              <div class="t-role">Karachi</div>
+            </div>
+          </div>
+          <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="t-text">"The AI planner saved us 3 hours of research"</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-header">
+            <div class="t-avatar" style="background: #dc2626">UT</div>
+            <div>
+              <div class="t-name">Usman Tariq</div>
+              <div class="t-role">Islamabad</div>
+            </div>
+          </div>
+          <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="t-text">
+            "Student mode fit perfectly in my Rs 5000 budget"
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Ready to Explore Pakistan?</h2>
+      <p>
+        Join thousands of smart travelers who plan better with RouteReady's AI.
+      </p>
+      <a href="signup.html" class="cta-btn">Start Your Journey -></a>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <span class="logo-dot"></span>RouteReady
+          </div>
+          <p class="footer-desc">
+            AI-powered city exploration for the modern traveler. Discover
+            Pakistan's finest destinations with personalized itineraries.
+          </p>
+          <div class="footer-socials">
+            <a href="javascript:void(0)" class="social-btn">X</a>
+            <a href="javascript:void(0)" class="social-btn">in</a>
+            <a href="javascript:void(0)" class="social-btn">Fb</a>
+            <a href="javascript:void(0)" class="social-btn">Ig</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="javascript:void(0)">Destinations</a></li>
+            <li><a href="javascript:void(0)">AI Planner</a></li>
+            <li><a href="javascript:void(0)">Blog</a></li>
+            <li><a href="javascript:void(0)">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="javascript:void(0)">Help Center</a></li>
+            <li><a href="javascript:void(0)">Privacy Policy</a></li>
+            <li><a href="javascript:void(0)">Terms of Service</a></li>
+            <li><a href="javascript:void(0)">Refund Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul>
+            <li><a href="javascript:void(0)">Email: hello@routeready.pk</a></li>
+            <li><a href="javascript:void(0)">Phone: +92 300 1234567</a></li>
+            <li><a href="javascript:void(0)">Islamabad, Pakistan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2024 RouteReady. All rights reserved.</span>
+        <span>Made with love in Pakistan</span>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const currentPage =
+          window.location.pathname.split("/").pop() || "index.html";
+        const navLinks = document.querySelectorAll(".nav-links a");
+        navLinks.forEach((link) => {
+          if (link.getAttribute("href") === currentPage) {
+            link.style.color = "#6C3CE1";
+            link.style.fontWeight = "600";
+          }
+        });
+      });
+    </script>
+  
+    <script>
+      // Auth UI state update
+      document.addEventListener('DOMContentLoaded', () => {
+        const token = localStorage.getItem('rr_token');
+        const userStr = localStorage.getItem('rr_user');
+        const navActions = document.querySelector('.nav-actions');
+        
+        if (token && userStr && navActions) {
+          try {
+            const user = JSON.parse(userStr);
+            navActions.innerHTML = `
+              <span style="font-weight: 500; font-size: 14px; margin-right: 16px; color: var(--purple);">Hi, ${user.name}</span>
+              <button id="logoutBtn" style="background: none; border: 1.5px solid var(--purple); color: var(--purple); border-radius: 8px; padding: 8px 16px; font-weight: 600; cursor: pointer;">Logout</button>
+            `;
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+              localStorage.removeItem('rr_token');
+              localStorage.removeItem('rr_user');
+              window.location.href = 'index.html';
+            });
+          } catch(e) {
+            console.error('Error parsing user data', e);
+          }
+        }
+      });
+    </script>
+</body>
+</html>
